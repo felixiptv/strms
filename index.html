@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>STRMS | Watch Free Movies, Anime & TV Shows Online</title>
+  <meta name="description" content="Discover and stream movies, TV series, and anime on STRMS. Browse trending titles, personalized picks, and watch in HD — free."/>
+  <meta name="theme-color" content="#000000"/>
+  <meta property="og:title" content="STRMS"/>
+  <meta property="og:description" content="Discover and stream movies, TV series, and anime on STRMS."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" onclick="route('home')">STRMS</a>
+  <div class="nav-links" id="navLinks">
+    <a onclick="route('home')" data-route="home">Home</a>
+    <a onclick="route('movies')" data-route="movies">Movies</a>
+    <a onclick="route('tv')" data-route="tv">TV Shows</a>
+    <a onclick="route('anime')" data-route="anime">Anime</a>
+  </div>
+  <div class="nav-right">
+    <button class="icon-btn search-toggle" id="searchToggle" onclick="toggleSearch()" aria-label="Search">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <!-- search bar -->
+  <div class="nav-search" id="navSearch">
+    <input id="searchInput" type="text" placeholder="Search movies, shows, anime…" autocomplete="off" spellcheck="false"/>
+    <button class="icon-btn" onclick="doSearch()">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="icon-btn" onclick="closeSearch()">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="mobile-menu">
+  <a onclick="route('home');closeMobileMenu()">Home</a>
+  <a onclick="route('movies');closeMobileMenu()">Movies</a>
+  <a onclick="route('tv');closeMobileMenu()">TV Shows</a>
+  <a onclick="route('anime');closeMobileMenu()">Anime</a>
+</div>
+
+<!-- VIEWS -->
+<div id="appRoot"></div>
+
+<!-- MODAL (watch page) -->
+<div id="watchModal" class="watch-modal">
+  <div class="watch-inner">
+    <div class="watch-topbar">
+      <button class="back-btn" onclick="closeWatch()">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        Back
+      </button>
+      <span id="watchTitle" class="watch-title-label"></span>
+    </div>
+    <div class="player-shell">
+      <div class="embed-container" id="embedContainer">
+        <iframe id="playerIframe" allowfullscreen allow="autoplay;fullscreen" frameborder="0"></iframe>
+      </div>
+      <div class="player-controls-bar">
+        <div class="source-btns" id="sourceBtns"></div>
+        <div id="episodeControls" class="episode-controls" style="display:none">
+          <div class="ep-selects">
+            <label>Season
+              <select id="seasonSel" onchange="onSeasonChange()"></select>
+            </label>
+            <label>Episode
+              <select id="episodeSel" onchange="onEpisodeChange()"></select>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="watchDetails" class="watch-details"></div>
+    <div id="relatedRow" class="related-section"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
